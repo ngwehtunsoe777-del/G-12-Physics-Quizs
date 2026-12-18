@@ -34,8 +34,7 @@ iframe[hidden]{display:none}
 <div id="gate">
   <h2>G-12 Physics Quiz</h2>
   <p>ကျောင်းသားများသည် Quiz ဖြေဆိုရန် အောက်ပါ Telegram Channel ကို Join လုပ်ထားရပါမည်။</p>
-  <button id="joinBtn" type="button"
-onclick="alert('JOIN BUTTON TEST')">
+  <button id="joinBtn" type="button">
 Join Channel
 </button>
   <button id="verifyBtn" class="secondary"
@@ -100,15 +99,17 @@ tabs.forEach((b,i)=>{
 });
 
 function openChannel(){
-  if(tg){
-    tg.openLink(CHANNEL_URL);
+  if(tg && tg.openTelegramLink){
+    tg.openTelegramLink(CHANNEL_URL);
   }else{
-    window.location.assign(CHANNEL_URL);
+    window.open(CHANNEL_URL,"_blank");
   }
 }
 
+joinBtn.addEventListener("click",openChannel);
+
 joinBtn.addEventListener("click",()=>{
-  alert("JOIN BUTTON အလုပ်လုပ်နေပါသည်။");
+  
   window.open("https://t.me/specialphysics_SrNGWE","_blank");
 });
 
@@ -170,7 +171,7 @@ async function verifyMembership(){
   }
 }
 
-verifyBtn.addEventListener("click",()=>{
+verifyBtn.addEventListener("click",verifyMembership):
   statusText.textContent="Verify Button အလုပ်လုပ်နေပါသည်။";
   verifyMembership();
 });
