@@ -155,7 +155,10 @@ async function verifyMembership(){
   }
 }
 
-verifyBtn.addEventListener("click",verifyMembership);
+verifyBtn.addEventListener("click",()=>{
+  statusText.textContent="Verify Button အလုပ်လုပ်နေပါသည်။";
+  verifyMembership();
+});
 
 if(tg){
   tg.ready();
