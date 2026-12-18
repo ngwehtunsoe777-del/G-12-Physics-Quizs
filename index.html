@@ -97,10 +97,10 @@ tabs.forEach((b,i)=>{
 });
 
 function openChannel(){
-  if(tg && tg.openTelegramLink){
-    tg.openTelegramLink(CHANNEL_URL);
+  if(tg){
+    tg.openLink(CHANNEL_URL);
   }else{
-    window.open(CHANNEL_URL,"_blank");
+    window.location.assign(CHANNEL_URL);
   }
 }
 
