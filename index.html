@@ -104,7 +104,10 @@ function openChannel(){
   }
 }
 
-joinBtn.addEventListener("click",openChannel);
+joinBtn.addEventListener("click",()=>{
+  alert("JOIN BUTTON အလုပ်လုပ်နေပါသည်။");
+  window.open("https://t.me/specialphysics_SrNGWE","_blank");
+});
 
 async function verifyMembership(){
   verifyBtn.disabled=true;
