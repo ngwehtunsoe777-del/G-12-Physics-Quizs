@@ -98,17 +98,17 @@ tabs.forEach((b,i)=>{
 });
 
 function openChannel(){
-  if(tg && tg.openTelegramLink){
-    tg.openTelegramLink(CHANNEL_URL);
-  }else{
-    window.open(CHANNEL_URL,"_blank");
+  const url = "https://t.me/specialphysics_SrNGWE";
+
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.openTelegramLink(url);
+  } else {
+    window.location.href = url;
   }
 }
-
 joinBtn.addEventListener("click",openChannel);
 
-joinBtn.addEventListener("click",()=>{
-  
+
   window.open("https://t.me/specialphysics_SrNGWE","_blank");
 });
 
