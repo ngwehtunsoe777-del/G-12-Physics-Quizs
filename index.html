@@ -68,8 +68,7 @@ const CHANNEL_URL =
 "https://t.me/specialphysics_SrNGWE";
 
 const tg = window.Telegram?.WebApp;
-verifyBtn.addEventListener("click",()=>{
-  alert("Verify Button အလုပ်လုပ်နေပါသည်။");
+verifyBtn.addEventListener("click",verifyMembership);
   verifyMembership();
 });
 const gate = document.getElementById("gate");
@@ -98,7 +97,11 @@ tabs.forEach((b,i)=>{
 });
 
 function openChannel(){
-  window.location.href = CHANNEL_URL;
+  if(tg && tg.openTelegramLink){
+    tg.openTelegramLink(CHANNEL_URL);
+  }else{
+    window.open(CHANNEL_URL,"_blank");
+  }
 }
 
 joinBtn.addEventListener("click",openChannel);
