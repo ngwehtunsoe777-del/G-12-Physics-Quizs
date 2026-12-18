@@ -65,7 +65,10 @@ const CHANNEL_URL =
 "https://t.me/specialphysics_SrNGWE";
 
 const tg = window.Telegram?.WebApp;
-alert("JavaScript စတင်အလုပ်လုပ်ပါသည်။");
+verifyBtn.addEventListener("click",()=>{
+  alert("Verify Button အလုပ်လုပ်နေပါသည်။");
+  verifyMembership();
+});
 const gate = document.getElementById("gate");
 const app = document.getElementById("app");
 const statusText = document.getElementById("status");
